@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minha marca · Keila Dias Magalhães</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#5A3A28"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Keila Dias"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Montserrat:wght@400;500;600&display=swap"><link rel="stylesheet" href="marca.css"></head><body><script src="gate.js"></script><main><a class="back" href="area.html">← Voltar à Área da Dra. Keila</a><h1>Minha marca</h1><div id="c">Carregando...</div><footer>Corage produtos digitais, direitos reservados.<br>Desenvolvido por @eve.imagememarca</footer></main><script src="marca.js"></script><script>
+(function(){var el=Marca.el,box=document.getElementById("c");
+Marca.abrir(box,function(D){
+ D.cards.forEach(function(c){var d=el("details");d.name="m";d.appendChild(el("summary",c.n));
+  if(c.cores){D.cores.forEach(function(k){var b=el("button",null,"cor");b.type="button";var i=el("i");i.style.background=k[1];b.appendChild(i);var s=el("span",k[0]+" · "+k[1]+" · "+k[2]);b.appendChild(s);b.onclick=function(){Marca.copiar(k[1],s)};d.appendChild(b)});d.appendChild(el("p","Toque na cor para copiar o código.","aviso"))}
+  c.b.forEach(function(x){d.appendChild(el("h3",x.t));
+   (x.p||[]).forEach(function(t){d.appendChild(el("p",t))});
+   if(x.l&&x.l.length){var u=el("ul");x.l.forEach(function(t){u.appendChild(el("li",t))});d.appendChild(u)}
+   if(x.copiar){d.appendChild(el("p",x.copiar,"copia"));var b=el("button","Copiar","btn sec");b.type="button";b.onclick=function(){Marca.copiar(x.copiar,b)};d.appendChild(b)}});
+  box.appendChild(d)});
+ var a=el("a","Criar conteúdo com a minha marca","btn");a.href="estudio.html";box.appendChild(a);
+ var s=el("button","Bloquear neste celular","btn link");s.type="button";s.onclick=Marca.esquecer;box.appendChild(s);
+});})();
+</script></body></html>
