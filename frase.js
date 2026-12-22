@@ -10,6 +10,7 @@ function arte(){
  x.fillStyle="#B8913F";x.fillRect(490,510,100,3);
  x.font="italic 76px Georgia,serif";var l=[],a="";p.textContent.split(" ").forEach(function(w){var n=a?a+" "+w:w;if(x.measureText(n).width>780&&a){l.push(a);a=w}else a=n});l.push(a);
  l.forEach(function(s,i){txt(s,960-(l.length-1)*55+i*110,"italic 76px Georgia,serif","#6B4526")});
+ txt("@psi.keiladiasmagalhaes",1430,"600 46px Poppins,sans-serif","#6B4526");
  txt("Keila Dias Magalhães",1580,"52px Georgia,serif","#6B4526");
  txt("Psicóloga · CRP 06/146975",1645,"32px Poppins,sans-serif","#8A6A2F");
  txt("keiladiasmagalhaes.com.br",1750,"30px Poppins,sans-serif","#8A6A2F");
@@ -20,7 +21,9 @@ function mostra(){var n=dias().length;if(!n)return;
 function conta(){var d=dias(),h=new Date().toDateString();if(d.indexOf(h)<0)d.push(h);try{localStorage.setItem("frases_keila",JSON.stringify(d))}catch(e){}mostra()}
 b.addEventListener("click",function(){
  if(!arq)return;
- if(navigator.canShare&&navigator.canShare({files:[arq]})){navigator.share({files:[arq]}).then(conta).catch(function(){})}
- else{var a=document.createElement("a");a.href=URL.createObjectURL(arq);a.download=arq.name;a.click();conta();m.textContent="Imagem salva. Agora é só postar nos seus stories."}});
+ var arroba="@psi.keiladiasmagalhaes";try{navigator.clipboard.writeText(arroba).catch(function(){})}catch(e){}
+ m.textContent="Copiamos "+arroba+". No story, toque em Menção e cole para marcar a Keila.";
+ if(navigator.canShare&&navigator.canShare({files:[arq]})){navigator.share({files:[arq]}).then(function(){conta();m.textContent+=" Para marcar a Keila: Menção, depois cole o @."}).catch(function(){})}
+ else{var a=document.createElement("a");a.href=URL.createObjectURL(arq);a.download=arq.name;a.click();conta();m.textContent="Imagem salva. O @ foi copiado: no story, toque em Menção e cole."}});
 (document.fonts?document.fonts.ready:Promise.resolve()).then(arte);mostra();
 })();
