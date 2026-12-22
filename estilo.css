@@ -50,7 +50,7 @@ main>*{animation:sobe .5s ease both}
 .topo .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;padding-top:10px;padding-bottom:6px}
 .marca{font-weight:500;color:var(--navy);text-decoration:none;font-size:18px;letter-spacing:.02em}.marca span{color:var(--ouro)}
 .topo nav{display:flex;gap:8px;width:100%;justify-content:space-between}
-.topo nav a{font-size:13.5px;color:var(--navy);text-decoration:none;padding:6px 0;white-space:nowrap}
+.topo nav a{font-size:14.5px;font-weight:500;color:var(--navy);text-decoration:none;padding:6px 0;white-space:nowrap}
 .capa{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#FFFDFB;text-align:center;padding:34px 0 40px}
 .capa img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:2px solid var(--ouro);padding:5px;display:block;margin:0 auto 18px;flex:none}
 .capa h1{color:#fff;font-weight:400;font-size:36px;margin:0 0 8px}.capa small{display:block;font-size:13px;opacity:.8}

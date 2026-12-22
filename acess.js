@@ -30,7 +30,10 @@ barra=document.createElement("input");barra.type="range";barra.min=0;barra.max=1
 barra.style.cssText="flex:1;min-width:40px;accent-color:#8A5524";barra.oninput=function(){volume(barra.value/100)};
 function letra(p){i=Math.max(0,Math.min(NIV.length-1,i+p));try{localStorage.setItem(KEY,String(i))}catch(e){}aplica()}
 [o,mini("\u2212","Diminuir o volume",function(){volume(vol-.1)}),barra,mini("+","Aumentar o volume",function(){volume(vol+.1)}),mini("A\u2212","Diminuir as letras",function(){letra(-1)}),mini("A+","Aumentar as letras",function(){letra(1)})].forEach(function(x){l.appendChild(x)});
-h.appendChild(l)}
+h.appendChild(l);l.id="ajustes";l.style.display="none";
+var k=el("button","\u266A Aa","Som e tamanho da letra");k.setAttribute("aria-expanded","false");k.setAttribute("aria-controls","ajustes");
+[["position","absolute"],["top","10px"],["right","10px"],["background","transparent"],["border","0"],["box-shadow","none"],["outline","0"],["min-height","32px"],["min-width","44px"],["width","auto"],["padding","0 6px"],["margin","0"],["font-size","13px"],["font-weight","400"],["color","#8A5524"]].forEach(function(p){k.style.setProperty(p[0],p[1],"important")});
+k.onclick=function(){var ab=l.style.display==="none";l.style.display=ab?"flex":"none";k.setAttribute("aria-expanded",String(ab))};h.appendChild(k)}
 function ini(){var h=document.querySelector("header.topo");if(h)topo(h);else document.body.appendChild(box);aplica()}
 if(document.body)ini();else document.addEventListener("DOMContentLoaded",ini);
 var CC;document.addEventListener("click",function(e){
