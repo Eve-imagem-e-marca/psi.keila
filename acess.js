@@ -9,9 +9,9 @@ box.style.cssText="position:fixed;right:12px;bottom:12px;z-index:9000;display:fl
 var a=el("button","A+","Aumentar as letras");
 a.onclick=function(){i=(i+1)%NIV.length;try{localStorage.setItem(KEY,String(i))}catch(e){}aplica()};
 var o=el("button","\u266A Sons","Ligar os sons de natureza");
-var AC,M,tm,on=false,vol=.6;
+var AC,M,tm,on=false,vol=.4;
 try{var sv=parseFloat(localStorage.getItem("acess_vol"));if(sv>=0&&sv<=1)vol=sv}catch(e){}
-var barra;function ganho(){return vol*1.4}
+var barra;function ganho(){return vol*.9}
 function volume(v){vol=Math.max(0,Math.min(1,Math.round(v*10)/10));try{localStorage.setItem("acess_vol",String(vol))}catch(e){}if(barra)barra.value=vol*100;if(AC&&M){M.gain.cancelScheduledValues(AC.currentTime);M.gain.setValueAtTime(ganho(),AC.currentTime)}}
 function ruido(B,tipo,f,q,g,lfo){var s=AC.createBufferSource();s.buffer=B;s.loop=true;var x=AC.createBiquadFilter();x.type=tipo;x.frequency.value=f;x.Q.value=q;var v=AC.createGain();v.gain.value=g;s.connect(x);x.connect(v);v.connect(M);s.start();if(lfo){var l=AC.createOscillator(),d=AC.createGain();l.frequency.value=lfo;d.gain.value=g*.6;l.connect(d);d.connect(v.gain);l.start()}}
 function passaro(){if(!on)return;var t=AC.currentTime,base=2200+Math.random()*1800,n=2+Math.floor(Math.random()*4);for(var k=0;k<n;k++){var os=AC.createOscillator(),g=AC.createGain(),ini=t+k*.16;os.frequency.setValueAtTime(base,ini);os.frequency.exponentialRampToValueAtTime(base*(1.15+Math.random()*.35),ini+.07);os.frequency.exponentialRampToValueAtTime(base*.9,ini+.12);g.gain.setValueAtTime(0,ini);g.gain.linearRampToValueAtTime(.06,ini+.02);g.gain.exponentialRampToValueAtTime(.0001,ini+.13);os.connect(g);g.connect(M);os.start(ini);os.stop(ini+.15)}tm=setTimeout(passaro,1200+Math.random()*3200)}
