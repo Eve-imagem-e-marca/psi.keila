@@ -33,5 +33,11 @@ function letra(p){i=Math.max(0,Math.min(NIV.length-1,i+p));try{localStorage.setI
 h.appendChild(l)}
 function ini(){var h=document.querySelector("header.topo");if(h)topo(h);else document.body.appendChild(box);aplica()}
 if(document.body)ini();else document.addEventListener("DOMContentLoaded",ini);
+var CC;document.addEventListener("click",function(e){
+if(!vol||!e.target.closest||!e.target.closest("button,summary,a.btn,.opt,.chip,.topo nav a"))return;
+try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;CC=CC||new A();CC.resume();
+var t=CC.currentTime,os=CC.createOscillator(),g=CC.createGain();os.type="sine";os.frequency.setValueAtTime(660,t);os.frequency.exponentialRampToValueAtTime(520,t+.09);
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09*vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.12);
+os.connect(g);g.connect(CC.destination);os.start(t);os.stop(t+.13)}catch(x){}},true);
 window.addEventListener("pagehide",parar);window.addEventListener("calar",parar);
 })();
