@@ -15,8 +15,8 @@ button:disabled{opacity:.55}
 button.on:not(#_),.chip.on:not(#_),button[aria-pressed="true"]:not(#_),.dias input:checked+span:not(#_){
   background:linear-gradient(135deg,#DCC3A0,#CBAA80)!important;color:#3E2814!important}
 /* foto em círculo dourado */
-.capa .anel{width:260px!important;height:260px!important;border-radius:50%!important;padding:3px!important}
-.capa .anel img{width:254px!important;height:254px!important;border-radius:50%!important;object-fit:cover!important;object-position:50% 20%}
+.capa .anel{width:186px!important;height:186px!important;border-radius:50%!important;padding:3px!important}
+.capa .anel img{width:180px!important;height:180px!important;border-radius:50%!important;object-fit:cover!important;object-position:center}
 /* bloco de contato claro */
 .faixa.escura{background:#FBF6EE!important;color:#5C3D22!important}
 .faixa.escura h2,.faixa.escura p,.faixa.escura .sub{color:#7A4B1E!important}
