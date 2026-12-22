@@ -1,10 +1,10 @@
-/* Botões em laranja claro com leve degradê */
+/* Botões em caramelo suave com leve degradê */
 .btn,button:not(.sw):not(.item):not(.dia):not(.chip[data-s]):not([data-d].ok):not([style*="--k"]),#gbt{
-  background:linear-gradient(135deg,#FFD6B5,#FFB67C)!important;
-  border-color:#F7AE75!important;color:#3A1600!important;animation:none!important}
+  background:linear-gradient(135deg,#F3E6D6,#E0C6A6)!important;
+  border-color:#D3B692!important;color:#4A2E17!important;animation:none!important}
 button.on:not(#_),.chip.on:not(#_),button[aria-pressed="true"]:not(#_),.dias input:checked+span{
-  background:linear-gradient(135deg,#FF9D52,#F27F2E)!important;
+  background:linear-gradient(135deg,#D2AC82,#BF9166)!important;
   border-color:#8A5524!important;font-weight:600!important}
-.dias input:not(:checked)+span{background:linear-gradient(135deg,#FFD6B5,#FFB67C)!important;border-color:#F7AE75!important;color:#3A1600}
-.btn.ghost{background:linear-gradient(135deg,#FFEBDD,#FFD9BC)!important}
+.dias input:not(:checked)+span{background:linear-gradient(135deg,#F3E6D6,#E0C6A6)!important;border-color:#D3B692!important;color:#4A2E17}
+.btn.ghost{background:linear-gradient(135deg,#FAF3EA,#EFE0CC)!important}
 button:disabled{opacity:.55}
