@@ -62,4 +62,4 @@ function show(){if(sel<0){res.innerHTML="";return}var e=E[sel];
  var rg=document.getElementById("rg");if(rg)rg.onclick=function(){var L=[];try{L=JSON.parse(localStorage.getItem("diario_keila")||"[]")}catch(x){}
   var d=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});L.push({d:d,e:nu,t:"Pela roda das emoções ("+e.n+")"});try{localStorage.setItem("diario_keila",JSON.stringify(L))}catch(x){}
   rg.textContent="Registrado! Ver no diário";rg.onclick=function(){location.href="diario.html"}}}
-draw();})();</script><script defer src="acess.js"></script><script defer src="vida.js"></script><link rel="stylesheet" href="botoes.css"></body></html>
+draw();})();</script><script defer src="acess.js"></script><script defer src="vida.js"></script><link rel="stylesheet" href="botoes.css"><script>document.addEventListener("touchstart",function(){},{passive:true})</script></body></html>

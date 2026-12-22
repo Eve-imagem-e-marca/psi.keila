@@ -94,4 +94,4 @@ document.getElementById("itens").onchange=function(e){var i=e.target;if(i.type!=
 document.getElementById("reset").onclick=function(){if(confirm("Recomeçar e limpar as marcações?")){st={};save();try{localStorage.removeItem(KS)}catch(e){}ini=hoje();try{localStorage.setItem(KS,String(ini.getTime()))}catch(e){}sel=0;render()}};
 render();
 })();
-</script><script defer src="acess.js"></script><script defer src="vida.js"></script><link rel="stylesheet" href="botoes.css"></body></html>
+</script><script defer src="acess.js"></script><script defer src="vida.js"></script><link rel="stylesheet" href="botoes.css"><script>document.addEventListener("touchstart",function(){},{passive:true})</script></body></html>

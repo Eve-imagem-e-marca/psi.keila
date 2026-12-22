@@ -28,4 +28,4 @@ var S=[["5","coisas que você consegue VER","Olhe ao redor. Escolha 5 coisas e p
 var i=-1,n=document.getElementById("an"),t=document.getElementById("at"),d=document.getElementById("ad"),b=document.getElementById("ap"),p=document.getElementById("pb");
 b.onclick=function(){i++;if(i>=S.length){n.textContent="";t.textContent="Muito bem.";d.textContent="Respire fundo mais uma vez. Perceba como você está agora. Você pode repetir quando precisar.";p.style.width="100%";b.textContent="Fazer de novo";i=-1;return}
 n.textContent=S[i][0];t.textContent=S[i][1];d.textContent=S[i][2];p.style.width=((i+1)/S.length*100)+"%";b.textContent=i==S.length-1?"Finalizar":"Próximo"}
-})();</script><script defer src="acess.js"></script><script defer src="vida.js"></script><link rel="stylesheet" href="botoes.css"></body></html>
+})();</script><script defer src="acess.js"></script><script defer src="vida.js"></script><link rel="stylesheet" href="botoes.css"><script>document.addEventListener("touchstart",function(){},{passive:true})</script></body></html>

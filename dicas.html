@@ -38,4 +38,4 @@ var dia=Math.floor((new Date().getTime()-new Date().getTimezoneOffset()*60000)/8
 document.getElementById("dd").textContent=all[dia%all.length];
 document.getElementById("nv").innerHTML=NOVIDADES.length?NOVIDADES.map(function(n){return'<div class="card"><small class="sub">'+esc(n.d)+'</small><br>'+esc(n.t)+'</div>'}).join(""):'<div class="card"><p class="sub" style="margin:0">Em breve, novidades por aqui. Acompanhe também pelo Instagram.</p></div>';
 document.getElementById("cats").innerHTML=C.map(function(c){return'<details name="cat"><summary>'+esc(c[0])+'</summary><ul style="margin:4px 0 8px;padding-left:20px">'+c[1].map(function(t){return'<li>'+esc(t)+'</li>'}).join("")+'</ul></details>'}).join("");
-})();</script><script defer src="acess.js"></script><script defer src="vida.js"></script><link rel="stylesheet" href="botoes.css"></body></html>
+})();</script><script defer src="acess.js"></script><script defer src="vida.js"></script><link rel="stylesheet" href="botoes.css"><script>document.addEventListener("touchstart",function(){},{passive:true})</script></body></html>

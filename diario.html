@@ -33,4 +33,4 @@ document.getElementById("sv").onclick=function(){if(!sel){alert("Escolha como vo
  var d=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});L.push({d:d,e:sel,t:document.getElementById("t").value.trim()});try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}
  document.getElementById("t").value="";sel="";ch();ls()};
 document.getElementById("ls").onclick=function(e){var b=e.target.closest("[data-i]");if(!b)return;L.splice(+b.getAttribute("data-i"),1);try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}ls()};
-ch();ls();</script><script defer src="acess.js"></script><script defer src="vida.js"></script><link rel="stylesheet" href="botoes.css"></body></html>
+ch();ls();</script><script defer src="acess.js"></script><script defer src="vida.js"></script><link rel="stylesheet" href="botoes.css"><script>document.addEventListener("touchstart",function(){},{passive:true})</script></body></html>

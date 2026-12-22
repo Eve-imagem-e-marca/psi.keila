@@ -41,4 +41,4 @@ $("ls").onclick=function(e){var b=e.target.closest("[data-d]");if(!b)return;if(c
 $("ft").onchange=ls;
 $("bk").onclick=function(){var b=new Blob([JSON.stringify(D)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="contatos-keila-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove()};
 $("rs").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!Array.isArray(j))throw 0;if(confirm("Substituir a lista deste aparelho pela do backup ("+j.length+" contatos)?")){D=j;save();ls()}}catch(e){alert("Este arquivo não parece ser um backup.")}};r.readAsText(f)};
-ls();})();</script><script defer src="acess.js"></script><script defer src="vida.js"></script><link rel="stylesheet" href="botoes.css"></body></html>
+ls();})();</script><script defer src="acess.js"></script><script defer src="vida.js"></script><link rel="stylesheet" href="botoes.css"><script>document.addEventListener("touchstart",function(){},{passive:true})</script></body></html>
