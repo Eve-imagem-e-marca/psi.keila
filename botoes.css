@@ -1,16 +1,22 @@
-/* Caramelo com letra branca e filete dourado; minimalista */
+/* Bege com letra marrom e filete dourado; minimalista */
 .btn,button:not(.sw):not(.item):not(.dia):not(.chip[data-s]):not([data-d].ok):not([style*="--k"]),#gbt{
-  background:linear-gradient(135deg,#9E6E43,#83562F)!important;
-  border:1.5px solid #D9BC7A!important;color:#FFF!important;animation:none!important;
+  background:linear-gradient(135deg,#F5EBDD,#E8D8C1)!important;
+  border:1.5px solid #D9BC7A!important;color:#5C3D22!important;animation:none!important;
   box-shadow:0 0 0 2px #FFFDFB,0 0 0 3px #D9BC7A!important}
 /* escolhas: claras, e caramelo quando marcadas */
 .chip:not([data-s]):not(.on):not(#_),.hm button:not(.on):not(#_),button[data-s]:not(.chip):not(.on):not(#_),button[aria-pressed="false"]:not(#_),.dias input:not(:checked)+span{
   background:#FBF6EE!important;color:#6B4526!important;border:1px solid #D9BC7A!important;box-shadow:none!important}
 button.on:not(#_),.chip.on:not(#_),button[aria-pressed="true"]:not(#_),.dias input:checked+span:not(#_){
-  background:linear-gradient(135deg,#9E6E43,#83562F)!important;color:#FFF!important;
+  background:linear-gradient(135deg,#F5EBDD,#E8D8C1)!important;color:#5C3D22!important;
   border-color:#D9BC7A!important;font-weight:600!important}
-.btn.ghost{background:transparent!important;color:#83562F!important;border-color:transparent!important;box-shadow:none!important}
+.btn.ghost{background:transparent!important;color:#6B4526!important;border-color:transparent!important;box-shadow:none!important}
 button:disabled{opacity:.55}
-/* foto em arco dourado */
-.anel{border-radius:999px 999px 22px 22px!important;aspect-ratio:4/5!important;height:auto!important;animation:none!important}
-.anel img{border-radius:999px 999px 18px 18px!important;width:100%!important;height:100%!important;object-fit:cover!important}
+/* marcado: bege mais fechado */
+button.on:not(#_),.chip.on:not(#_),button[aria-pressed="true"]:not(#_),.dias input:checked+span:not(#_){
+  background:linear-gradient(135deg,#DCC3A0,#CBAA80)!important;color:#3E2814!important}
+/* foto em círculo dourado */
+.capa .anel{width:260px!important;height:260px!important;border-radius:50%!important;padding:3px!important}
+.capa .anel img{width:254px!important;height:254px!important;border-radius:50%!important;object-fit:cover!important;object-position:50% 20%}
+/* bloco de contato claro */
+.faixa.escura{background:#FBF6EE!important;color:#5C3D22!important}
+.faixa.escura h2,.faixa.escura p,.faixa.escura .sub{color:#7A4B1E!important}
