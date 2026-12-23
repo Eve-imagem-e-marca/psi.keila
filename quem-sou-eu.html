@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Quem sou eu</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:#2B2527;font-size:15px;line-height:1.5;background:#F7F3EC}
+.w{max-width:600px;margin:0 auto;padding:20px 18px 40px}
+h2{font-size:21px;margin:4px 0 4px;color:#8A5524;font-weight:600}
+p.s{margin:0 0 12px;color:#756D70;font-size:14px}
+label{display:block;font-size:13px;font-weight:500;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid #D9D4D2;border-radius:14px;background:#fff;color:#2B2527}
+textarea{min-height:66px;resize:vertical}
+input[type=color]{padding:2px;height:44px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+details{background:#FBFAF9;border:1px solid #D9D4D2;border-radius:18px;margin-top:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;color:#8A5524;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;font-weight:400}
+details[open] summary:after{content:"–"}
+.in{padding:0 16px 16px}
+.prev{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x mandatory;margin-top:14px}
+.prev canvas{flex:0 0 74%;max-width:290px;height:auto;border-radius:14px;scroll-snap-align:center;box-shadow:0 6px 18px rgba(43,37,39,.18)}
+button.b{width:100%;margin-top:14px;font:inherit;font-weight:600;font-size:16px;padding:15px;border:0;border-radius:999px;background:#8A5524;color:#fff;cursor:pointer}
+.small{font-size:12.5px;color:#756D70;margin-top:6px}
+</style></head><body><script src="gate.js"></script><div class="w">
+<a href="conteudo.html" style="color:#6B5C73;text-decoration:none">← Voltar</a><h2>Quem sou eu</h2>
+<p class="s">Troque os textos pelos seus, coloque sua foto e baixe as 5 telas. Use *asteriscos* para destacar uma palavra na cor de destaque.</p>
+<div hidden><select id="mod"></select><select id="marca"><option value="corage"></option></select><input type="color" id="c1"><input type="color" id="c2"><input type="color" id="c3"></div>
+<label>Seu @ (aparece no rodapé)</label>
+<input id="hd" value="@psi.keiladiasmagalhaes" autocapitalize="none">
+<div id="sl"></div>
+<div class="prev" id="prev"></div>
+<button class="b" id="baixar" type="button">Baixar as 5 telas</button>
+<p class="small" id="msg"></p>
+</div>
+<script>
+var W=1080,H=1350,ACD='#FFD9B8',ACL='#8A5524';
+var MODELOS=[
+{n:"Quem sou eu (comece por aqui)",s:[
+["Quem sou eu","Prazer, eu sou *Keila.*","Deslize para me conhecer."],
+["Minha história","Como eu *comecei.*","Conte em duas frases como você chegou até o seu trabalho."],
+["Hoje","É isso que eu *faço.*","Quem você ajuda e como. Coloque uma foto sua."],
+["Meu jeito","Três palavras *sobre mim:*","Primeira palavra\nSegunda palavra\nTerceira palavra"],
+["Vamos conversar?","Quero *te conhecer* também.","Me conta nos comentários ou chama no direct.","Chamar no direct"]]}
+];
+var st={logo:null,photo:null},S=[],cur=0;
+var selMod=document.getElementById("mod");
+MODELOS.forEach(function(m,i){var o=document.createElement("option");o.value=i;o.textContent=m.n;selMod.appendChild(o)});
+function carregar(i){cur=i;S=MODELOS[i].s.map(function(x){return{l:x[0],t:x[1],x:x[2],b:x[3]||"Link na bio"}});montar();draw()}
+function montar(){
+  var h="";
+  var nomes=["Tela 1 (capa)","Tela 2","Tela 3 (foto)","Tela 4 (lista)","Tela 5 (convite)"];
+  S.forEach(function(s,i){
+    h+='<details'+(i===0?' open':'')+'><summary>'+nomes[i]+'</summary><div class="in">'+
+    '<label>Frase pequena em cima</label><input data-i="'+i+'" data-k="l" value="'+esc(s.l)+'">'+
+    '<label>Título</label><textarea data-i="'+i+'" data-k="t">'+esc(s.t)+'</textarea>'+
+    '<label>'+(i===3?'Lista (um item por linha)':'Texto')+'</label><textarea data-i="'+i+'" data-k="x">'+esc(s.x)+'</textarea>'+
+    (i===4?'<label>Texto do botão</label><input data-i="4" data-k="b" value="'+esc(s.b)+'">':'')+
+    (i===2?'<label>Sua foto (aparece em arco)</label><input type="file" accept="image/*" id="foto">':'')+
+    '</div></details>';
+  });
+  document.getElementById("sl").innerHTML=h;
+  var ds=document.querySelectorAll("#sl details");
+  ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)ds.forEach(function(o){if(o!==d)o.open=false})})});
+  var f=document.getElementById("foto");if(f)f.addEventListener("change",function(){var fl=f.files&&f.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){st.photo=im;draw()};im.src=r.result};r.readAsDataURL(fl)});
+}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+document.getElementById("sl").addEventListener("input",function(e){var t=e.target,i=t.getAttribute("data-i");if(i==null)return;S[+i][t.getAttribute("data-k")]=t.value;draw()});
+selMod.addEventListener("change",function(){carregar(+selMod.value)});
+document.getElementById("marca").addEventListener("change",function(){document.getElementById("cores").style.display=this.value==="outra"?"":"none";draw()});
+["c1","c2","c3","hd"].forEach(function(id){document.getElementById(id).addEventListener("input",draw)});
+function tema(){
+  if(document.getElementById("marca").value==="corage")return{a:"#8A5524",b:"#5A463B",c:"#F7F3EC",logo:false};
+  return{a:document.getElementById("c1").value,b:document.getElementById("c2").value,c:document.getElementById("c3").value,logo:false};
+}
+function toks(txt){var out=[],hl=false;String(txt).split("\n").forEach(function(par,pi){if(pi)out.push({br:1});par.split(/(\*)/).forEach(function(p){if(p==="*"){hl=!hl;return}p.split(/\s+/).forEach(function(w){if(w)out.push({w:w,hl:hl})})})});return out}
+function quebrar(ctx,txt,font,maxW){ctx.font=font;var sp=ctx.measureText(" ").width,lines=[],ln=[],wd=0;
+  toks(txt).forEach(function(t){if(t.br){lines.push(ln);ln=[];wd=0;return}var w=ctx.measureText(t.w).width;if(ln.length&&wd+sp+w>maxW){lines.push(ln);ln=[];wd=0}ln.push({w:t.w,hl:t.hl,mw:w});wd+=(ln.length>1?sp:0)+w});
+  lines.push(ln);return lines.filter(function(l,i,a){return l.length||i<a.length-1&&false})}
+function linhas(ctx,x,y,lines,font,lh,cn,ch){ctx.font=font;ctx.textBaseline="top";var sp=ctx.measureText(" ").width;lines.forEach(function(l,k){var cx=x;l.forEach(function(w){ctx.fillStyle=w.hl?ch:cn;ctx.fillText(w.w,cx,y+k*lh);cx+=w.mw+sp})})}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function logo(){return st.logo}
+function slide(cv,i){
+  var ctx=cv.getContext("2d");cv.width=W;cv.height=H;var th=tema(),s=S[i];
+  var bg=[th.b,th.a,th.c,th.b,th.a][i],claro=i===2,tx=claro?th.b:th.c,ac=claro?ACL:ACD,hl=claro?th.a:ACD;
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  var maxW=W-160,bl=[];
+  var lab=String(s.l||"").toUpperCase();
+  bl.push({h:30,d:function(y){ctx.font="500 30px Poppins";ctx.fillStyle=ac;ctx.textBaseline="top";try{ctx.letterSpacing="6px"}catch(e){}ctx.fillText(lab,80,y);try{ctx.letterSpacing="0px"}catch(e){}}});
+  bl.push({h:28});
+  var tf=(i===2?"600 72px Poppins":"600 76px Poppins"),tl=quebrar(ctx,s.t,tf,maxW),tlh=i===2?79:84;
+  bl.push({h:tl.length*tlh,d:function(y){linhas(ctx,80,y,tl,tf,tlh,tx,hl)}});
+  if(i===3){
+    var itens=String(s.x||"").split("\n").filter(function(z){return z.trim()}).slice(0,5);
+    bl.push({h:44});
+    itens.forEach(function(it){bl.push({h:92,d:function(y){ctx.strokeStyle=ACD;ctx.lineWidth=2;rr(ctx,81,y+1,maxW-2,90,45);ctx.stroke();ctx.fillStyle=th.c;ctx.font="500 42px Poppins";ctx.textBaseline="middle";ctx.fillText(it.trim(),124,y+47)}});bl.push({h:22})});
+  }else if(i===2&&st.photo){
+    bl.push({h:30});
+    bl.push({h:830,d:function(y){var w=760,x=(W-w)/2,h=830,r=w/2,im=st.photo;ctx.save();ctx.beginPath();ctx.moveTo(x,y+h);ctx.lineTo(x,y+r);ctx.arc(x+r,y+r,r,Math.PI,0);ctx.lineTo(x+w,y+h);ctx.closePath();ctx.clip();
+      var k=Math.max(w/im.width,h/im.height),dw=im.width*k,dh=im.height*k;ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();
+      ctx.strokeStyle=ACL;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(x+3,y+h);ctx.lineTo(x+3,y+r);ctx.arc(x+r,y+r,r-3,Math.PI,0);ctx.lineTo(x+w-3,y+h);ctx.stroke()}});
+    var f3="300 34px Poppins",l3=quebrar(ctx,s.x,f3,maxW);
+    bl.push({h:26});bl.push({h:l3.length*49,d:function(y){linhas(ctx,80,y,l3,f3,49,tx,hl)}});
+  }else{
+    var xf="300 "+(i===1?42:36)+"px Poppins",xl=quebrar(ctx,s.x,xf,maxW),xlh=i===1?60:52;
+    if(String(s.x||"").trim()){bl.push({h:28});bl.push({h:xl.length*xlh,d:function(y){linhas(ctx,80,y,xl,xf,xlh,tx,hl)}})}
+    if(i===4){ctx.font="600 38px Poppins";var bw=ctx.measureText(s.b||"").width+112;bl.push({h:36});bl.push({h:88,d:function(y){ctx.fillStyle=ACD;rr(ctx,80,y,bw,88,44);ctx.fill();ctx.fillStyle=th.b;ctx.font="600 38px Poppins";ctx.textBaseline="middle";ctx.fillText(s.b||"",80+56,y+46)}})}
+  }
+  var tot=bl.reduce(function(a,b){return a+b.h},0),y=Math.max(70,70+((H-190)-tot)/2);
+  bl.forEach(function(b){if(b.d)b.d(y);y+=b.h});
+  var hd=document.getElementById("hd").value,fy=H-42-32,fx=80;
+  if(th.logo&&st.logo){ctx.save();rr(ctx,80,H-42-64,64,64,16);ctx.clip();ctx.drawImage(st.logo,80,H-42-64,64,64);ctx.restore();fx=80+64+18}
+  ctx.font="400 26px Poppins";ctx.fillStyle=ac;ctx.textBaseline="middle";try{ctx.letterSpacing="2px"}catch(e){}ctx.fillText(hd,fx,fy);try{ctx.letterSpacing="0px"}catch(e){}
+  ctx.textAlign="right";ctx.fillStyle=claro?th.b:th.c;ctx.fillText((i+1)+"/5",W-80,fy);ctx.textAlign="left";
+}
+var prev=document.getElementById("prev"),cvs=[];
+for(var q=0;q<5;q++){var c=document.createElement("canvas");c.width=W;c.height=H;prev.appendChild(c);cvs.push(c)}
+var tmr=null;
+function draw(){clearTimeout(tmr);tmr=setTimeout(function(){Promise.all([300,400,500,600].map(function(w){return document.fonts.load(w+" 40px Poppins")})).catch(function(){}).then(function(){cvs.forEach(function(c,i){slide(c,i)})})},120)}
+function nomeArq(i){return"carrossel-"+(i+1)+".png"}
+document.getElementById("baixar").addEventListener("click",function(){
+  var msg=document.getElementById("msg");msg.textContent="Preparando as telas...";
+  Promise.all(cvs.map(function(c,i){return new Promise(function(r){c.toBlob(function(b){r(new File([b],nomeArq(i),{type:"image/png"}))},"image/png")})})).then(function(fs){
+    if(navigator.canShare&&navigator.canShare({files:fs})){navigator.share({files:fs}).then(function(){msg.textContent="Pronto. Escolha 'Salvar imagens'."}).catch(function(){msg.textContent=""});return}
+    fs.forEach(function(f,i){setTimeout(function(){var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()},i*500)});
+    msg.textContent="As 5 telas foram baixadas.";
+  });
+});
+carregar(0);
+</script></body></html>
